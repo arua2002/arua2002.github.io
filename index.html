@@ -1,52 +1,313 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ba">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Озеро Талкас - Баймакский районе</title>
-    <link rel="stylesheet" href="css/index.css"> <!-- Подключение CSS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> <!-- Подключение шрифта -->
-    <link rel="icon" href="icon/icons8-camping-48.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Башҡорт теле онлайн-мәктәбе — тәүге дәрес бушлай</title>
+  <meta name="description" content="Башҡорт теле онлайн-мәктәбе: уйын форматлы дәрестәр, нулдән экзаменға тиклем оҙатыу. Тәүге дәрес — бушлай.">
+
+  <!-- Шрифты: Unbounded — заголовки, Manrope — текст (оба с кириллицей) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Добро пожаловать на сайт озера Талкас!</h1>
+
+  <!-- Белая «страница-лист» поверх винного фона -->
+  <div class="page">
+
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="#hero" aria-label="Башҡорт теле онлайн-мәктәбе">
+          <span class="logo__mark">Б</span>
+          <span class="logo__text">Башҡорт теле<small>онлайн-мәктәп</small></span>
+        </a>
+
+        <nav class="nav">
+          <ul class="nav__list" id="menu">
+            <li><a class="nav__link" href="#about">Беҙ тураһында</a></li>
+            <li><a class="nav__link" href="#courses">Курстар</a></li>
+            <li><a class="nav__link" href="#reviews">Фекерҙәр</a></li>
+            <li><a class="nav__link" href="#help">Ярҙам итәбеҙме?</a></li>
+            <li><a class="nav__link" href="#faq">Һорауҙар</a></li>
+            <li><a class="nav__link" href="#contacts">Бәйләнеш</a></li>
+            <!-- Кнопка внутри меню — видна только на мобильных -->
+            <li class="nav__list-cta"><a class="btn btn--primary" href="#trial">Тәүге дәрес</a></li>
+          </ul>
+
+          <a class="btn btn--primary nav__cta" href="#trial">Тәүге дәрес</a>
+
+          <button class="nav__toggle" type="button" aria-label="Менюны асырға" aria-expanded="false" aria-controls="menu">
+            <span></span><span></span><span></span>
+          </button>
+        </nav>
+      </div>
     </header>
 
     <main>
-        <section id="about">
-            <h2>Озеро Талкас</h2>
-            <p>Озеро Талкас расположено в живописном Баймакском районе. Это идеальное место для отдыха на природе, наслаждения великолепными пейзажами и свежим воздухом. Озеро славится своей чистой водой и разнообразием флоры и фауны.</p>
-            <div class="image-container">
-                <img src="image/4aAAAgIl9uA-1920.jpg" alt="Озеро Талкас" class="responsive-image">
-                <img src="image/DSC05280-2-w.jpg" alt="Природа" class="responsive-image">
-                <img src="image/scale_1200.jpg" alt="Пейзаж" class="responsive-image">
+      <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+      <section class="hero" id="hero">
+        <div class="container hero__grid">
+          <div class="hero__content reveal">
+            <span class="hero__eyebrow"><span class="dot"></span>Онлайн · бөтә ил буйынса</span>
+            <h1 class="hero__title">Башҡорт теле<br><em>онлайн-мәктәбе</em></h1>
+            <p class="hero__desc">
+              Нулдән башлап экзаменға тиклем — профессиональ оҙатыу.
+              Уйын форматлы онлайн-дәрестәр, уңайлы методика һәм көндәлек практика —
+              тәүге дәрестән ышаныслы аралашыуға тиклем.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#trial">Тәүге дәрескә яҙылыу</a>
+              <a class="btn btn--ghost" href="#courses">Программаны ҡарау</a>
             </div>
-        </section>
+            <div class="hero__stats">
+              <div class="stat">
+                <div class="stat__num">500+</div>
+                <div class="stat__label">уҡыусы</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num">12</div>
+                <div class="stat__label">йыл тәжрибә</div>
+              </div>
+              <div class="stat">
+                <div class="stat__num">4.9</div>
+                <div class="stat__label">уртаса баһа</div>
+              </div>
+            </div>
+          </div>
 
-        <section id="activities">
-            <h2>Активности</h2>
-            <ul>
-                <li>Купание и отдых на пляже</li>
-                <li>Рыбалка</li>
-                <li>Пешие прогулки и экскурсии по окрестностям</li>
-                <li>Наблюдение за птицами</li>
-                <li>Кемпинг и пикники</li>
-            </ul>
-        </section>
+          <!-- Декоративная картинка-карточка с «плавающими» чипами -->
+          <div class="hero__visual reveal" aria-hidden="true">
+            <div class="hero__photo">
+              <span class="hero__letter">Ә</span>
+            </div>
+            <div class="chip chip--rating">
+              <span class="chip__stars">★★★★★</span>
+              <span>4.9</span>
+            </div>
+            <div class="chip chip--level">
+              <span class="badge">A1</span>
+              <span class="arrow">→</span>
+              <span class="badge">C1</span>
+            </div>
+            <div class="chip chip--online"><span class="dot dot--green"></span> Онлайн</div>
+          </div>
+        </div>
+      </section>
 
-        <section id="contact">
-            <h2>Контакты</h2>
-            <p>Для получения дополнительной информации, пожалуйста, свяжитесь с нами:</p>
-            <p>Email: <a href="mailto:tagirovr277@gmail.com">tagirovr277@gmail.com</a></p>
-            <p>Телефон: <a href="tel:89373376337">89373376337</a></p>
-        </section>
+      <!-- ===== БЕҘҘЕҢ МИССИЯ ===== -->
+      <section class="mission" id="about">
+        <div class="container">
+          <div class="mission__grid">
+            <div class="mission__text reveal">
+              <span class="section__eyebrow">Беҙ тураһында</span>
+              <h2 class="section__title">Беҙҙең миссия</h2>
+              <p class="mission__desc">
+                Беҙ башҡорт телен аралашыу, карьера һәм яңы мөмкинлектәр өсөн ябай ҡоралға
+                әйләндергән киңлек булдырабыҙ. Һөҙөмтәгә, еңеллеккә һәм үҙ-үҙеңде
+                тормошҡа ашырыуға курс алығыҙ.
+              </p>
+              <a class="btn btn--ghost" href="#courses">Программаны ҡарау</a>
+            </div>
+
+            <div class="mission__visual reveal" aria-hidden="true">
+              <span class="mission__quote">“</span>
+              <div class="mission__badge">
+                <span class="mission__badge-num">500+</span>
+                <span class="mission__badge-label">уҡыусы беҙҙе һайланы</span>
+              </div>
+              <p class="mission__quote-text">Тел — аралашыу асҡысы</p>
+            </div>
+          </div>
+
+          <div class="facts">
+            <article class="fact reveal">
+              <span class="fact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <h3 class="fact__title">Өлкәндәр өсөн</h3>
+              <p class="fact__text">Телде теләһә ниндәй йәштә өйрәнеп була — мөһиме дөрөҫ ҡараш һәм даими практика.</p>
+            </article>
+
+            <article class="fact reveal">
+              <span class="fact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </span>
+              <h3 class="fact__title">Эш һәм карьера өсөн</h3>
+              <p class="fact__text">Эшлекле башҡорт теле: һөйләшеүҙәр, презентациялар һәм партнерҙар менән эш.</p>
+            </article>
+
+            <article class="fact reveal">
+              <span class="fact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2a1 1 0 0 0-1 1.7l6.6 4-2.4 2.4-2.6-.4a1 1 0 0 0-1 1.7l3.5 2 2 3.5a1 1 0 0 0 1.7-1l-.4-2.6 2.4-2.4 4 6.6a1 1 0 0 0 1.7-1z"/></svg>
+              </span>
+              <h3 class="fact__title">Сәйәхәт өсөн</h3>
+              <p class="fact__text">Сит илдә иркен аралашыу, яңы таныштар һәм теләһә ниндәй илдә ышаныс.</p>
+            </article>
+
+            <article class="fact reveal">
+              <span class="fact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </span>
+              <h3 class="fact__title">Балалар өсөн</h3>
+              <p class="fact__text">Уйын дәрестәре: бала тәүге дәрестән һөйләшә, ҡурҡыуһыҙ һәм ялыҡтырмай.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== КЕМГӘ ЯРАҠЛЫ ===== -->
+      <section class="who" id="help">
+        <div class="container">
+          <div class="who__head reveal">
+            <span class="section__eyebrow section__eyebrow--light">Кем өсөн</span>
+            <h2 class="section__title">Беҙҙең уҡытыу кемгә яраҡлы?</h2>
+          </div>
+
+          <div class="who__grid">
+            <article class="who__card reveal">
+              <span class="who__num">01</span>
+              <h3 class="who__title">Яңы башлаусыға</h3>
+              <p class="who__text">Нулдән башлап, тиҙ арала башҡортса һөйләшергә өйрәнегеҙ.</p>
+            </article>
+            <article class="who__card reveal">
+              <span class="who__num">02</span>
+              <h3 class="who__title">Уҡыусы һәм студентҡа</h3>
+              <p class="who__text">Уңышлығығыҙҙы күтәрегеҙ һәм экзамендарға әҙерләнегеҙ.</p>
+            </article>
+            <article class="who__card reveal">
+              <span class="who__num">03</span>
+              <h3 class="who__title">Сәйәхәтселәргә</h3>
+              <p class="who__text">Сит илдә иркен аралашығыҙ, ҡунаҡханалар һәм маршруттар менән идара итегеҙ.</p>
+            </article>
+            <article class="who__card reveal">
+              <span class="who__num">04</span>
+              <h3 class="who__title">Эш һәм карьера өсөн</h3>
+              <p class="who__text">Эшлекле башҡорт телен үҙләштерегеҙ: һөйләшеүҙәр, хаттар, презентациялар.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== УҠЫТЫУ ФОРМАТЫ ===== -->
+      <section class="formats" id="courses">
+        <div class="container">
+          <div class="section-head section-head--center reveal">
+            <span class="section__eyebrow">Курстар</span>
+            <h2 class="section__title">Уҡытыу форматы</h2>
+            <p class="section-head__text">Үҙегеҙгә яраҡлы форматты һайлағыҙ — маҡсатығыҙға һәм графигығыҙға ҡарап.</p>
+          </div>
+
+          <div class="formats__grid">
+            <article class="plan reveal">
+              <h3 class="plan__name">Start Easy</h3>
+              <p class="plan__desc">Нулдән башлаусылар өсөн: грамматика нигеҙҙәре, уҡыу һәм тәүге һөйләшеү.</p>
+              <div class="plan__price">10 000 ₽ <span>/ ай</span></div>
+              <a class="btn btn--ghost" href="#trial">Тулыраҡ</a>
+            </article>
+
+            <article class="plan reveal">
+              <h3 class="plan__name">School Boost</h3>
+              <p class="plan__desc">Мәктәп һәм студенттар өсөн: уңышлыҡты күтәрәбеҙ һәм экзаменға әҙерләйбеҙ.</p>
+              <div class="plan__price">10 000 ₽ <span>/ ай</span></div>
+              <a class="btn btn--ghost" href="#trial">Тулыраҡ</a>
+            </article>
+
+            <article class="plan plan--featured reveal">
+              <span class="plan__badge">Иң популяр</span>
+              <h3 class="plan__name">Break the Silence</h3>
+              <p class="plan__desc">Телде аңлаған, әммә һөйләшергә ҡурҡҡандар өсөн. Һөйләшеү практикаһы.</p>
+              <div class="plan__price">10 000 ₽ <span>/ ай</span></div>
+              <a class="btn btn--light" href="#trial">Тулыраҡ</a>
+            </article>
+
+            <article class="plan reveal">
+              <h3 class="plan__name">Smart Time</h3>
+              <p class="plan__desc">Мәшғүл кешеләр өсөн: һығылмалы график һәм интенсив дәрестәр.</p>
+              <div class="plan__price">10 000 ₽ <span>/ ай</span></div>
+              <a class="btn btn--ghost" href="#trial">Тулыраҡ</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ЗАПИСЬ НА ПРОБНЫЙ УРОК ===== -->
+      <section class="cta" id="trial">
+        <div class="container">
+          <div class="cta__panel reveal">
+            <div class="cta__text">
+              <h2 class="cta__title">Хәҙер тәүге дәрескә яҙылығыҙ</h2>
+              <p class="cta__desc">Тәүге дәрес бушлай. Уҡытыусы кимәлде тикшерә һәм һеҙгә яраҡлы программа һайлай.</p>
+
+              <form class="cta__form" novalidate>
+                <div class="form__row">
+                  <input type="text" name="name" placeholder="Исемегеҙ" required>
+                  <input type="tel" name="phone" placeholder="Телефон" required>
+                </div>
+                <input type="email" name="email" placeholder="E-mail (теләккә ҡарап)">
+                <button class="btn btn--light" type="submit">Яҙылыу</button>
+                <p class="form__status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="cta__visual" aria-hidden="true">
+              <div class="cta__ring"></div>
+              <div class="cta__sticker">
+                <span class="cta__sticker-num">0 ₽</span>
+                <span class="cta__sticker-label">тәүге дәрес</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-        <p>&copy; 2025 Озеро Талкас. Все права защищены.</p>
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer class="footer" id="contacts">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="logo logo--footer" href="#hero">
+              <span class="logo__mark">Б</span>
+              <span class="logo__text">Башҡорт теле<small>онлайн-мәктәп</small></span>
+            </a>
+            <p class="footer__slogan">Уйын форматлы онлайн-дәрестәр — тәүге көндән ышаныслы аралашыуға.</p>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Бүлектәр</h3>
+            <ul class="footer__links">
+              <li><a href="#about">Беҙ тураһында</a></li>
+              <li><a href="#courses">Курстар</a></li>
+              <li><a href="#reviews">Фекерҙәр</a></li>
+              <li><a href="#faq">Һорауҙар</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Бәйләнеш</h3>
+            <div class="footer__contacts">
+              <span class="footer__contact-item">Өфө ҡалаһы, Башҡорт урамы, 1</span>
+              <a class="footer__contact-item" href="mailto:info@bashschool.ru">info@bashschool.ru</a>
+              <a class="footer__contact-item" href="tel:+73470000000">+7 (347) 000-00-00</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>© 2026 Башҡорт теле онлайн-мәктәбе. Бөтә хоҡуҡтар һаҡланған.</span>
+          <a href="#hero">Өҫкә күтәрелергә ↑</a>
+        </div>
+      </div>
     </footer>
+
+  </div>
+
+  <!-- Если JS отключён — показываем блоки без анимации появления -->
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
