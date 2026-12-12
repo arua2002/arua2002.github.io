@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Башҡорт теле онлайн-мәктәбе — тәүге дәрес бушлай</title>
-  <meta name="description" content="Башҡорт теле онлайн-мәктәбе: уйын форматлы дәрестәр, нулдән экзаменға тиклем оҙатыу. Тәүге дәрес — бушлай.">
+  <title>Олимпиадалар буйынса белешмә — башҡорт теле</title>
+  <meta name="description" content="ВСОШ, Аҡмулла олимпиадаһы һәм башҡа ярыштар: этаптар, ваҡыттар, талаптар һәм әҙерлек материалдары бер урында.">
 
   <!-- Шрифты: Unbounded — заголовки, Manrope — текст (оба с кириллицей) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Мәғлүмәт файлдары (JSON рәүешендә, JS эсендә) -->
+  <script src="data/olympiads.js" defer></script>
+  <script src="data/news.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -22,24 +26,24 @@
     <!-- ===== ШАПКА ===== -->
     <header class="header">
       <div class="container header__inner">
-        <a class="logo" href="#hero" aria-label="Башҡорт теле онлайн-мәктәбе">
-          <span class="logo__mark">Б</span>
-          <span class="logo__text">Башҡорт теле<small>онлайн-мәктәп</small></span>
+        <a class="logo" href="#hero" aria-label="Олимпиадалар буйынса белешмә">
+          <span class="logo__mark">★</span>
+          <span class="logo__text">Олимпиадалар<small>белешмә сайт</small></span>
         </a>
 
         <nav class="nav">
           <ul class="nav__list" id="menu">
-            <li><a class="nav__link" href="#about">Беҙ тураһында</a></li>
-            <li><a class="nav__link" href="#courses">Курстар</a></li>
-            <li><a class="nav__link" href="#reviews">Фекерҙәр</a></li>
-            <li><a class="nav__link" href="#help">Ярҙам итәбеҙме?</a></li>
-            <li><a class="nav__link" href="#faq">Һорауҙар</a></li>
+            <li><a class="nav__link" href="#hero">Баш бит</a></li>
+            <li><a class="nav__link" href="#catalog">Каталог</a></li>
+            <li><a class="nav__link" href="#steps">Аҙымдар</a></li>
+            <li><a class="nav__link" href="#prep">Әҙерлек</a></li>
+            <li><a class="nav__link" href="#news">Яңылыҡтар</a></li>
             <li><a class="nav__link" href="#contacts">Бәйләнеш</a></li>
             <!-- Кнопка внутри меню — видна только на мобильных -->
-            <li class="nav__list-cta"><a class="btn btn--primary" href="#trial">Тәүге дәрес</a></li>
+            <li class="nav__list-cta"><a class="btn btn--primary" href="#catalog">Олимпиадалар</a></li>
           </ul>
 
-          <a class="btn btn--primary nav__cta" href="#trial">Тәүге дәрес</a>
+          <a class="btn btn--primary nav__cta" href="#catalog">Олимпиадалар</a>
 
           <button class="nav__toggle" type="button" aria-label="Менюны асырға" aria-expanded="false" aria-controls="menu">
             <span></span><span></span><span></span>
@@ -53,29 +57,29 @@
       <section class="hero" id="hero">
         <div class="container hero__grid">
           <div class="hero__content reveal">
-            <span class="hero__eyebrow"><span class="dot"></span>Онлайн · бөтә ил буйынса</span>
-            <h1 class="hero__title">Башҡорт теле<br><em>онлайн-мәктәбе</em></h1>
+            <span class="hero__eyebrow"><span class="dot"></span>2026/27 уҡыу йылы · белешмә</span>
+            <h1 class="hero__title">Олимпиадалар<br><em>буйынса белешмә</em></h1>
             <p class="hero__desc">
-              Нулдән башлап экзаменға тиклем — профессиональ оҙатыу.
-              Уйын форматлы онлайн-дәрестәр, уңайлы методика һәм көндәлек практика —
-              тәүге дәрестән ышаныслы аралашыуға тиклем.
+              ВСОШ, Аҡмулла олимпиадаһы һәм башҡа ярыштар тураһында мәғлүмәт:
+              ваҡыттары, талаптары һәм әҙерлек материалдары бер урында.
+              Уҡыусылар, ата-әсәләр һәм уҡытыусылар өсөн.
             </p>
             <div class="hero__actions">
-              <a class="btn btn--primary" href="#trial">Тәүге дәрескә яҙылыу</a>
-              <a class="btn btn--ghost" href="#courses">Программаны ҡарау</a>
+              <a class="btn btn--primary" href="#catalog">Олимпиадаларҙы ҡарау</a>
+              <a class="btn btn--ghost" href="#prep">Әҙерлеккә күсеү</a>
             </div>
             <div class="hero__stats">
               <div class="stat">
-                <div class="stat__num">500+</div>
-                <div class="stat__label">уҡыусы</div>
+                <div class="stat__num" id="stat-count">6</div>
+                <div class="stat__label">олимпиада</div>
               </div>
               <div class="stat">
-                <div class="stat__num">12</div>
-                <div class="stat__label">йыл тәжрибә</div>
+                <div class="stat__num">4</div>
+                <div class="stat__label">этап</div>
               </div>
               <div class="stat">
-                <div class="stat__num">4.9</div>
-                <div class="stat__label">уртаса баһа</div>
+                <div class="stat__num">5–11</div>
+                <div class="stat__label">класс</div>
               </div>
             </div>
           </div>
@@ -83,182 +87,225 @@
           <!-- Декоративная картинка-карточка с «плавающими» чипами -->
           <div class="hero__visual reveal" aria-hidden="true">
             <div class="hero__photo">
-              <span class="hero__letter">Ә</span>
+              <span class="hero__letter">★</span>
             </div>
             <div class="chip chip--rating">
               <span class="chip__stars">★★★★★</span>
-              <span>4.9</span>
+              <span id="stat-chip">6 ярыш</span>
             </div>
             <div class="chip chip--level">
-              <span class="badge">A1</span>
+              <span class="badge">5</span>
               <span class="arrow">→</span>
-              <span class="badge">C1</span>
+              <span class="badge">11</span>
             </div>
-            <div class="chip chip--online"><span class="dot dot--green"></span> Онлайн</div>
+            <div class="chip chip--online"><span class="dot dot--green"></span> 2026/27</div>
           </div>
         </div>
       </section>
 
-      <!-- ===== БЕҘҘЕҢ МИССИЯ ===== -->
+      <!-- ===== НИМӘ БЫЛ САЙТ ===== -->
       <section class="mission" id="about">
         <div class="container">
           <div class="mission__grid">
             <div class="mission__text reveal">
-              <span class="section__eyebrow">Беҙ тураһында</span>
-              <h2 class="section__title">Беҙҙең миссия</h2>
+              <span class="section__eyebrow">Сайт тураһында</span>
+              <h2 class="section__title">Нимә был сайт?</h2>
               <p class="mission__desc">
-                Беҙ башҡорт телен аралашыу, карьера һәм яңы мөмкинлектәр өсөн ябай ҡоралға
-                әйләндергән киңлек булдырабыҙ. Һөҙөмтәгә, еңеллеккә һәм үҙ-үҙеңде
-                тормошҡа ашырыуға курс алығыҙ.
+                Был — олимпиадалар тураһында тулы белешмә. Бында һеҙ ваҡыттарын,
+                талаптарын һәм әҙерлек материалдарын таба алаһығыҙ. Мәғлүмәт
+                мәктәп уҡыусылары, уларҙың ата-әсәләре һәм уҡытыусылары өсөн
+                йыйылған һәм даими яңыртыла.
               </p>
-              <a class="btn btn--ghost" href="#courses">Программаны ҡарау</a>
+              <a class="btn btn--ghost" href="#catalog">Каталогты асыу</a>
             </div>
 
             <div class="mission__visual reveal" aria-hidden="true">
               <span class="mission__quote">“</span>
               <div class="mission__badge">
-                <span class="mission__badge-num">500+</span>
-                <span class="mission__badge-label">уҡыусы беҙҙе һайланы</span>
+                <span class="mission__badge-num" id="stat-count-mini">6</span>
+                <span class="mission__badge-label">олимпиада бер каталогта</span>
               </div>
-              <p class="mission__quote-text">Тел — аралашыу асҡысы</p>
+              <p class="mission__quote-text">Әҙерлек — уңыштың нигеҙе</p>
             </div>
           </div>
 
           <div class="facts">
             <article class="fact reveal">
               <span class="fact__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </span>
-              <h3 class="fact__title">Өлкәндәр өсөн</h3>
-              <p class="fact__text">Телде теләһә ниндәй йәштә өйрәнеп була — мөһиме дөрөҫ ҡараш һәм даими практика.</p>
+              <h3 class="fact__title">Аныҡ ваҡыттар</h3>
+              <p class="fact__text">Һәр олимпиаданың этаптары һәм үткәрелеү ваҡыттары бер таблицала күрһәтелгән.</p>
             </article>
 
             <article class="fact reveal">
               <span class="fact__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
               </span>
-              <h3 class="fact__title">Эш һәм карьера өсөн</h3>
-              <p class="fact__text">Эшлекле башҡорт теле: һөйләшеүҙәр, презентациялар һәм партнерҙар менән эш.</p>
+              <h3 class="fact__title">Талаптар</h3>
+              <p class="fact__text">Ҡатнашыу шарттары, класс һәм кәрәкле документтар тураһында ҡыҫҡаса аңлатма.</p>
             </article>
 
             <article class="fact reveal">
               <span class="fact__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2a1 1 0 0 0-1 1.7l6.6 4-2.4 2.4-2.6-.4a1 1 0 0 0-1 1.7l3.5 2 2 3.5a1 1 0 0 0 1.7-1l-.4-2.6 2.4-2.4 4 6.6a1 1 0 0 0 1.7-1z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
               </span>
-              <h3 class="fact__title">Сәйәхәт өсөн</h3>
-              <p class="fact__text">Сит илдә иркен аралашыу, яңы таныштар һәм теләһә ниндәй илдә ышаныс.</p>
+              <h3 class="fact__title">Әҙерлек материалдары</h3>
+              <p class="fact__text">Үткән йылдарҙың эштәре, демоверсиялар һәм файҙалы һылтанмалар.</p>
             </article>
 
             <article class="fact reveal">
               <span class="fact__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </span>
-              <h3 class="fact__title">Балалар өсөн</h3>
-              <p class="fact__text">Уйын дәрестәре: бала тәүге дәрестән һөйләшә, ҡурҡыуһыҙ һәм ялыҡтырмай.</p>
+              <h3 class="fact__title">Статус үҙе иҫәпләнә</h3>
+              <p class="fact__text">Теркәлеү барыуы, яҡынлашыуы йәки тамамланыуы даталар буйынса автоматик билдәләнә.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ===== КЕМГӘ ЯРАҠЛЫ ===== -->
-      <section class="who" id="help">
+      <!-- ===== КАТАЛОГ ===== -->
+      <section class="catalog" id="catalog">
+        <div class="container">
+          <div class="catalog__head">
+            <div class="catalog__intro reveal">
+              <span class="section__eyebrow">Каталог</span>
+              <h2 class="section__title">Олимпиадалар</h2>
+              <p class="section-head__text">
+                Һәр карточкала — этаптар, класс һәм әҙерлек материалдары.
+                Тулыраҡ мәғлүмәт өсөн «Ентекләберәк» төймәһенә баҫығыҙ.
+              </p>
+            </div>
+
+            <div class="catalog__tools reveal">
+              <label class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="search" placeholder="Олимпиада эҙләү…" autocomplete="off" aria-label="Олимпиада эҙләү">
+              </label>
+
+              <div class="filters" id="filters" role="group" aria-label="Категория буйынса һайлау">
+                <button class="filter is-active" type="button" data-filter="all">Барыһы</button>
+                <button class="filter" type="button" data-filter="vsosh">ВСОШ</button>
+                <button class="filter" type="button" data-filter="republic">Республика</button>
+                <button class="filter" type="button" data-filter="school">Мәктәп</button>
+                <button class="filter" type="button" data-filter="online">Онлайн</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards" id="cards"></div>
+          <p class="catalog__empty" id="empty" hidden>Бер нәмә лә табылманы. Икенсе һүҙ менән эҙләп ҡарағыҙ йәки «Барыһы» фильтрын һайлағыҙ.</p>
+        </div>
+      </section>
+
+      <!-- ===== НИСЕК ҠАТНАШЫРҒА ===== -->
+      <section class="who" id="steps">
         <div class="container">
           <div class="who__head reveal">
-            <span class="section__eyebrow section__eyebrow--light">Кем өсөн</span>
-            <h2 class="section__title">Беҙҙең уҡытыу кемгә яраҡлы?</h2>
+            <span class="section__eyebrow section__eyebrow--light">Дүрт аҙым</span>
+            <h2 class="section__title">Нисек ҡатнашырға?</h2>
           </div>
 
           <div class="who__grid">
             <article class="who__card reveal">
               <span class="who__num">01</span>
-              <h3 class="who__title">Яңы башлаусыға</h3>
-              <p class="who__text">Нулдән башлап, тиҙ арала башҡортса һөйләшергә өйрәнегеҙ.</p>
+              <h3 class="who__title">Олимпиаданы һайла</h3>
+              <p class="who__text">Каталогтан үҙегеҙгә яраҡлы ярышты һәм этапты табығыҙ.</p>
             </article>
             <article class="who__card reveal">
               <span class="who__num">02</span>
-              <h3 class="who__title">Уҡыусы һәм студентҡа</h3>
-              <p class="who__text">Уңышлығығыҙҙы күтәрегеҙ һәм экзамендарға әҙерләнегеҙ.</p>
+              <h3 class="who__title">Талаптар менән таныш</h3>
+              <p class="who__text">Класс, этаптар һәм кәрәкле документтар исемлеген тикшерегеҙ.</p>
             </article>
             <article class="who__card reveal">
               <span class="who__num">03</span>
-              <h3 class="who__title">Сәйәхәтселәргә</h3>
-              <p class="who__text">Сит илдә иркен аралашығыҙ, ҡунаҡханалар һәм маршруттар менән идара итегеҙ.</p>
+              <h3 class="who__title">Теркәлеүҙән үт</h3>
+              <p class="who__text">Мәктәп йәки ойоштороусы аша ваҡытында теркәлегеҙ.</p>
             </article>
             <article class="who__card reveal">
               <span class="who__num">04</span>
-              <h3 class="who__title">Эш һәм карьера өсөн</h3>
-              <p class="who__text">Эшлекле башҡорт телен үҙләштерегеҙ: һөйләшеүҙәр, хаттар, презентациялар.</p>
+              <h3 class="who__title">Әҙерлән</h3>
+              <p class="who__text">Үткән йылдар эштәрен һәм демоверсияларҙы ҡулланып әҙерләнегеҙ.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ===== УҠЫТЫУ ФОРМАТЫ ===== -->
-      <section class="formats" id="courses">
+      <!-- ===== ӘҘЕРЛЕК ===== -->
+      <section class="prep" id="prep">
         <div class="container">
           <div class="section-head section-head--center reveal">
-            <span class="section__eyebrow">Курстар</span>
-            <h2 class="section__title">Уҡытыу форматы</h2>
-            <p class="section-head__text">Үҙегеҙгә яраҡлы форматты һайлағыҙ — маҡсатығыҙға һәм графигығыҙға ҡарап.</p>
+            <span class="section__eyebrow">Әҙерлек</span>
+            <h2 class="section__title">Әҙерлек материалдары</h2>
+            <p class="section-head__text">Үткән йылдарҙың эштәре, демоверсиялар һәм ышаныслы ресурстар — бер урында.</p>
           </div>
 
-          <div class="formats__grid">
-            <article class="plan reveal">
-              <h3 class="plan__name">Start Easy</h3>
-              <p class="plan__desc">Нулдән башлаусылар өсөн: грамматика нигеҙҙәре, уҡыу һәм тәүге һөйләшеү.</p>
-              <div class="plan__price">10 000 ₽ <span>/ ай</span></div>
-              <a class="btn btn--ghost" href="#trial">Тулыраҡ</a>
+          <div class="prep__grid">
+            <article class="prep__col reveal">
+              <h3 class="prep__title">Үткән йылдарҙың эштәре</h3>
+              <ul class="res" id="prep-tasks"></ul>
             </article>
 
-            <article class="plan reveal">
-              <h3 class="plan__name">School Boost</h3>
-              <p class="plan__desc">Мәктәп һәм студенттар өсөн: уңышлыҡты күтәрәбеҙ һәм экзаменға әҙерләйбеҙ.</p>
-              <div class="plan__price">10 000 ₽ <span>/ ай</span></div>
-              <a class="btn btn--ghost" href="#trial">Тулыраҡ</a>
+            <article class="prep__col reveal">
+              <h3 class="prep__title">Демоверсиялар</h3>
+              <ul class="res" id="prep-demos"></ul>
             </article>
 
-            <article class="plan plan--featured reveal">
-              <span class="plan__badge">Иң популяр</span>
-              <h3 class="plan__name">Break the Silence</h3>
-              <p class="plan__desc">Телде аңлаған, әммә һөйләшергә ҡурҡҡандар өсөн. Һөйләшеү практикаһы.</p>
-              <div class="plan__price">10 000 ₽ <span>/ ай</span></div>
-              <a class="btn btn--light" href="#trial">Тулыраҡ</a>
-            </article>
-
-            <article class="plan reveal">
-              <h3 class="plan__name">Smart Time</h3>
-              <p class="plan__desc">Мәшғүл кешеләр өсөн: һығылмалы график һәм интенсив дәрестәр.</p>
-              <div class="plan__price">10 000 ₽ <span>/ ай</span></div>
-              <a class="btn btn--ghost" href="#trial">Тулыраҡ</a>
+            <article class="prep__col reveal">
+              <h3 class="prep__title">Файҙалы ресурстар</h3>
+              <ul class="res">
+                <li><a href="https://olimpiada.ru/" target="_blank" rel="noopener"><span class="res__arrow">→</span>olimpiada.ru — бөтә Рәсәй олимпиадалары</a></li>
+                <li><a href="https://education.bashkortostan.ru/" target="_blank" rel="noopener"><span class="res__arrow">→</span>Башҡортостан мәғариф министрлығы</a></li>
+                <li><a href="https://www.yaklass.ru/" target="_blank" rel="noopener"><span class="res__arrow">→</span>ЯКласс — күнекмәләр</a></li>
+                <li><a href="https://uchi.ru/" target="_blank" rel="noopener"><span class="res__arrow">→</span>Учи.ру — интерактив дәрестәр</a></li>
+              </ul>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ===== ЗАПИСЬ НА ПРОБНЫЙ УРОК ===== -->
-      <section class="cta" id="trial">
+      <!-- ===== ЯҢЫЛЫҠТАР ===== -->
+      <section class="news" id="news">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section__eyebrow">Яңылыҡтар</span>
+            <h2 class="section__title">Һуңғы яңылыҡтар</h2>
+            <p class="section-head__text">Олимпиада миҙгеле тураһында ҡыҫҡа яңылыҡтар.</p>
+          </div>
+
+          <div class="news__list" id="news-list"></div>
+        </div>
+      </section>
+
+      <!-- ===== БӘЙЛӘНЕШ ===== -->
+      <section class="cta" id="contacts">
         <div class="container">
           <div class="cta__panel reveal">
             <div class="cta__text">
-              <h2 class="cta__title">Хәҙер тәүге дәрескә яҙылығыҙ</h2>
-              <p class="cta__desc">Тәүге дәрес бушлай. Уҡытыусы кимәлде тикшерә һәм һеҙгә яраҡлы программа һайлай.</p>
+              <h2 class="cta__title">Һорауҙар бармы?</h2>
+              <p class="cta__desc">
+                Олимпиадалар, теркәлеү йәки әҙерлек буйынса һорауығыҙ булһа — яҙығыҙ.
+                Яуапты тиҙ арала бирергә тырышабыҙ.
+              </p>
 
-              <form class="cta__form" novalidate>
-                <div class="form__row">
-                  <input type="text" name="name" placeholder="Исемегеҙ" required>
-                  <input type="tel" name="phone" placeholder="Телефон" required>
-                </div>
-                <input type="email" name="email" placeholder="E-mail (теләккә ҡарап)">
-                <button class="btn btn--light" type="submit">Яҙылыу</button>
-                <p class="form__status" role="status" aria-live="polite"></p>
-              </form>
+              <div class="contact__actions">
+                <a class="btn btn--light" href="https://t.me/arua2002" target="_blank" rel="noopener">Telegram</a>
+                <a class="btn btn--outline-light" href="mailto:info@arua2002.ru">Электрон почта</a>
+              </div>
+
+              <ul class="contact__list">
+                <li>Telegram: <a href="https://t.me/arua2002" target="_blank" rel="noopener">@arua2002</a></li>
+                <li>E-mail: <a href="mailto:info@arua2002.ru">info@arua2002.ru</a></li>
+                <li>GitHub: <a href="https://github.com/arua2002" target="_blank" rel="noopener">github.com/arua2002</a></li>
+              </ul>
             </div>
 
             <div class="cta__visual" aria-hidden="true">
               <div class="cta__ring"></div>
               <div class="cta__sticker">
-                <span class="cta__sticker-num">0 ₽</span>
-                <span class="cta__sticker-label">тәүге дәрес</span>
+                <span class="cta__sticker-num cta__sticker-num--question">?</span>
+                <span class="cta__sticker-label">һорау — яуап</span>
               </div>
             </div>
           </div>
@@ -267,45 +314,55 @@
     </main>
 
     <!-- ===== ПОДВАЛ ===== -->
-    <footer class="footer" id="contacts">
+    <footer class="footer">
       <div class="container">
         <div class="footer__top">
           <div class="footer__brand">
             <a class="logo logo--footer" href="#hero">
-              <span class="logo__mark">Б</span>
-              <span class="logo__text">Башҡорт теле<small>онлайн-мәктәп</small></span>
+              <span class="logo__mark">★</span>
+              <span class="logo__text">Олимпиадалар<small>белешмә сайт</small></span>
             </a>
-            <p class="footer__slogan">Уйын форматлы онлайн-дәрестәр — тәүге көндән ышаныслы аралашыуға.</p>
+            <p class="footer__slogan">Башҡорт теле буйынса олимпиадалар: ваҡыттар, талаптар һәм әҙерлек материалдары.</p>
           </div>
 
           <div class="footer__col">
             <h3 class="footer__heading">Бүлектәр</h3>
             <ul class="footer__links">
-              <li><a href="#about">Беҙ тураһында</a></li>
-              <li><a href="#courses">Курстар</a></li>
-              <li><a href="#reviews">Фекерҙәр</a></li>
-              <li><a href="#faq">Һорауҙар</a></li>
+              <li><a href="#about">Сайт тураһында</a></li>
+              <li><a href="#catalog">Каталог</a></li>
+              <li><a href="#steps">Нисек ҡатнашырға</a></li>
+              <li><a href="#prep">Әҙерлек</a></li>
+              <li><a href="#news">Яңылыҡтар</a></li>
             </ul>
           </div>
 
           <div class="footer__col">
             <h3 class="footer__heading">Бәйләнеш</h3>
             <div class="footer__contacts">
-              <span class="footer__contact-item">Өфө ҡалаһы, Башҡорт урамы, 1</span>
-              <a class="footer__contact-item" href="mailto:info@bashschool.ru">info@bashschool.ru</a>
-              <a class="footer__contact-item" href="tel:+73470000000">+7 (347) 000-00-00</a>
+              <span class="footer__contact-item">Башҡортостан Республикаһы</span>
+              <a class="footer__contact-item" href="mailto:info@arua2002.ru">info@arua2002.ru</a>
+              <a class="footer__contact-item" href="https://t.me/arua2002" target="_blank" rel="noopener">Telegram: @arua2002</a>
+              <a class="footer__contact-item" href="https://github.com/arua2002" target="_blank" rel="noopener">github.com/arua2002</a>
             </div>
           </div>
         </div>
 
         <div class="footer__bottom">
-          <span>© 2026 Башҡорт теле онлайн-мәктәбе. Бөтә хоҡуҡтар һаҡланған.</span>
+          <span>© 2026 Олимпиадалар буйынса белешмә. Бөтә хоҡуҡтар һаҡланған.</span>
           <a href="#hero">Өҫкә күтәрелергә ↑</a>
         </div>
       </div>
     </footer>
 
   </div>
+
+  <!-- ===== МОДАЛЬНОЕ ОКНО ОЛИМПИАДЫ ===== -->
+  <dialog class="modal" id="olympiad-modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button class="modal__close" type="button" aria-label="Ябырға">×</button>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </dialog>
 
   <!-- Если JS отключён — показываем блоки без анимации появления -->
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
