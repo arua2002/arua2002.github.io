@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Панель управления сайтом «Олимпиадалар буйынса белешмә».">
+  <title>Идара панеле — Олимпиадалар белешмәһе</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+  <div class="admin">
+    <header class="admin__header">
+      <a class="logo" href="index.html" aria-label="Олимпиадалар буйынса белешмә">
+        <span class="logo__mark">★</span>
+        <span class="logo__text">Олимпиадалар<small>идара панеле</small></span>
+      </a>
+
+      <div class="admin__header-actions">
+        <span class="admin__user" id="admin-user" hidden></span>
+        <a class="btn btn--ghost admin__site-link" href="index.html">Сайтҡа күсеү</a>
+        <button class="btn btn--ghost" type="button" id="logout" hidden>Сығыу</button>
+      </div>
+    </header>
+
+    <main class="admin__main">
+
+      <!-- ===== ВХОД ===== -->
+      <section class="admin__card" id="login-view">
+        <h1 class="admin__title">GitHub менән инеү</h1>
+        <p class="admin__text">
+          Панель напрямую коммитит изменения в репозиторий
+          <strong>arua2002/arua2002.github.io</strong>. Для входа нужен личный
+          GitHub-токен с доступом только к этому репозиторию.
+        </p>
+
+        <form class="admin__form" id="login-form" novalidate>
+          <label class="field">
+            <span class="field__label">GitHub-токен</span>
+            <input class="input" type="password" id="token" name="token"
+                   placeholder="github_pat_…" autocomplete="off" spellcheck="false" required>
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="remember">
+            <span>Запомнить на этом устройстве</span>
+          </label>
+
+          <button class="btn btn--primary admin__submit" type="submit" id="login-btn">Войти</button>
+          <p class="admin__status" id="login-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <details class="admin__help">
+          <summary>Как получить токен (1 минута)</summary>
+          <ol>
+            <li>Откройте <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">github.com/settings/tokens</a> → <em>Generate new token</em>.</li>
+            <li><strong>Repository access</strong> → <em>Only select repositories</em> → выберите <code>arua2002.github.io</code>.</li>
+            <li><strong>Permissions</strong> → <em>Contents</em>: <em>Read and write</em> (остальное не нужно).</li>
+            <li>Срок действия — любой удобный, затем <em>Generate token</em>.</li>
+            <li>Скопируйте токен (он показывается один раз) и вставьте выше.</li>
+          </ol>
+          <p class="admin__hint">
+            Это не пароль от GitHub, а отдельный ключ доступа. Он хранится только
+            в вашем браузере и не отправляется никуда, кроме api.github.com.
+            Никому его не передавайте; отозвать токен можно на той же странице GitHub.
+          </p>
+        </details>
+      </section>
+
+      <!-- ===== СПИСОК ===== -->
+      <section id="app-view" hidden>
+        <div class="admin__bar">
+          <div class="admin__tabs" role="tablist" aria-label="Разделы">
+            <button class="admin__tab is-active" type="button" role="tab" aria-selected="true" data-tab="olympiads">Олимпиадалар</button>
+            <button class="admin__tab" type="button" role="tab" aria-selected="false" data-tab="news">Яңылыҡтар</button>
+          </div>
+
+          <div class="admin__bar-actions">
+            <button class="btn btn--primary admin__btn" type="button" id="add-btn">Добавить</button>
+            <button class="btn btn--ghost admin__btn" type="button" id="reload-btn" title="Перечитать файлы из GitHub">Обновить</button>
+          </div>
+        </div>
+
+        <p class="admin__status" id="status" role="status" aria-live="polite"></p>
+
+        <div class="admin__list" id="list"></div>
+      </section>
+
+      <!-- ===== РЕДАКТОР ===== -->
+      <section id="editor-view" hidden>
+        <button class="admin__back" type="button" id="back-btn">← К списку</button>
+        <h1 class="admin__title" id="editor-title">Редактирование</h1>
+
+        <form class="admin__form" id="editor-form" novalidate></form>
+
+        <div class="admin__form-actions">
+          <button class="btn btn--primary" type="submit" form="editor-form" id="save-btn">Сохранить в GitHub</button>
+          <button class="btn btn--ghost" type="button" id="cancel-btn">Отмена</button>
+        </div>
+
+        <p class="admin__status" id="editor-status" role="status" aria-live="polite"></p>
+      </section>
+
+    </main>
+
+    <footer class="admin__footer">
+      <span>© 2026 Олимпиадалар буйынса белешмә</span>
+      <span>Изменения сохраняются коммитом в <code>main</code> и публикуются через 1–2 минуты.</span>
+    </footer>
+  </div>
+
+</body>
+</html>
