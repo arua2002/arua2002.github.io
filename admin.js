@@ -27,7 +27,7 @@
   };
 
   const CATEGORY_LABELS = {
-    vsosh: 'ВСОШ',
+    vsosh: 'Федераль',
     republic: 'Республика',
     school: 'Мәктәп',
     online: 'Онлайн',
